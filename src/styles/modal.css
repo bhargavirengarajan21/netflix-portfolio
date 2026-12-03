@@ -52,16 +52,52 @@
   font-weight: normal;
 }
 
-/* Long descriptions scroll inside the modal instead of running off screen */
-.modal-content {
+/* Project details pop-up (scoped so the Experience pop-up keeps its own size) */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  padding: 16px;
+}
+.modal-content.project-modal {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
   max-height: 90vh;
+  overflow-x: hidden;
   overflow-y: auto;
+  padding: 24px;
+  font-size: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
 }
-.modal-content a.hero-btn {
+.project-modal .modal-close {
+  z-index: 2;
+  top: 8px;
+  right: 12px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.project-modal .modal-image {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #141414;
+}
+.project-modal .hero-buttons {
+  margin-bottom: 16px;
+}
+.project-modal a.hero-btn {
   text-decoration: none;
+  width: auto;
+  flex: 1;
 }
-.modal-title {
-  line-height: 1.2;
+.project-modal a.hero-btn-play {
+  color: #181818;
+}
+.project-modal a.hero-btn-list {
+  color: #fff;
+}
+.project-modal .modal-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 .modal-tools {
   display: flex;

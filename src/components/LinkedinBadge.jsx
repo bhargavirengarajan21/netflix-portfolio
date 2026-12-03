@@ -1,33 +1,26 @@
-import React, { useEffect, useRef } from 'react';
-import { useData } from '../Context';
+import React from 'react';
+import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
 const LinkedInBadge = () => {
-  const badgeRef = useRef(null);
-  const {data} = useData();
-
-  useEffect(() => {
-    if (window.LI && window.LI.ProfileBadge) {
-      window.LI.ProfileBadge.init();
-    }
-  }, []);
-
   return (
     <section id="linkedin-badge">
       <h2>Connect with Me</h2>
-      <div class="badge-base LI-profile-badge" 
-      data-locale="en_US" 
-      data-size="large" 
-      data-theme={data.theme}
-      data-type="HORIZONTAL" 
-      data-vanity="bhargavi-r21" 
-      data-version="v1">
-        <a class="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/bhargavi-r21?trk=profile-badge"></a>
+      <p className="connect-text">
+        Software Engineer working across Java, Spring Boot, React and AI tooling. Open to new opportunities.
+      </p>
+      <div className="connect-links">
+        <a className="connect-link" href="https://www.linkedin.com/in/bhargavi-r21" target="_blank" rel="noopener noreferrer">
+          <FaLinkedin /> LinkedIn
+        </a>
+        <a className="connect-link" href="https://github.com/bhargavirengarajan21" target="_blank" rel="noopener noreferrer">
+          <FaGithub /> GitHub
+        </a>
+        <a className="connect-link" href="mailto:bhargavirengarajan21@gmail.com">
+          <FaEnvelope /> Email
+        </a>
       </div>
-      <p style={{ marginTop: '1rem', color: '#ccc' }}>
-        Currently on <strong>F-1 (OPT) Student Visa</strong> working @ Mr. Cooper, open to opportunities to work</p>
     </section>
   );
 };
 
 export default LinkedInBadge;
-              

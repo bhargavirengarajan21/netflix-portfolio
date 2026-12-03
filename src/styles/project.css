@@ -40,3 +40,12 @@
 .dashboard-container {
   position: relative;
 }
+
+@media screen and (max-width: 768px) {
+  .scroll-arrow {
+    display: none;
+  }
+  .card-row {
+    padding: 1.5rem 1rem;
+  }
+}
