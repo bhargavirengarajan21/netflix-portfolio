@@ -19,14 +19,14 @@ const Project = () => {
   };
 
   return (
-  <div id="project" className="dashboard-container">
+  <div id="projects" className="dashboard-container">
       <h2 className="project-title">Now Streaming: Projects</h2>
       <button className="scroll-arrow left" onClick={() => scroll('left')}>‹</button>
       <button className="scroll-arrow right" onClick={() => scroll('right')}>›</button>
       <div className="card-row" ref={scrollRef}>
         {cards.map(card => (
           <Card
-            key={card.id}
+            key={card.title}
             card={card}
             onClick={() => setSelectedCard(card)}
           />
@@ -39,6 +39,7 @@ const Project = () => {
         description={selectedCard?.description}
         image={selectedCard?.image}
         link={selectedCard?.link}
+        tools={selectedCard?.tools}
       />
     </div>
   );

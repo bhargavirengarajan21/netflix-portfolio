@@ -77,8 +77,6 @@ const DesktopMenu = () => {
     );
 }
 
-console.log('Header component rendered', isMobile);
-
   return (
     isMobile ? (
       <MobileMenu name={name} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />

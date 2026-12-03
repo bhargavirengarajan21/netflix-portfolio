@@ -5,18 +5,80 @@ import Accident from "../assets/Accident.png";
 import eventManagement from "../assets/event-management.jpg";
 import music from "../assets/Music.jpg";
 import dbms from "../assets/dbms.png";
+import budgetBuddy from "../assets/budget-buddy.svg";
+import linkedinReply from "../assets/linkedin-ai-reply.svg";
+import gitCommit from "../assets/git-commit-at.svg";
+import mcpAgent from "../assets/mcp-agent.svg";
+import incidentMemory from "../assets/incident-memory.svg";
 
 const projectContent = [
   {
-    title: "Netflix Portfolio",
-    shortDesc: "A Netflix-style portfolio with real-time chat using Firebase and WebSockets.",
+    title: "Incident Memory RAG",
+    shortDesc: "AI that remembers how your team fixed past incidents.",
     description:
-      "Designed a personal portfolio website with a Netflix-style UI and real-time chat integration. Built using React.js, Firebase, WebSockets, and TailwindCSS, it allows recruiters to engage with an immersive project showcase and communicate instantly.",
-    image: NetflixPortfolio,
-    tools: ["React.js", "TailwindCSS", "Firebase", "WebSocket", "Docker", "Express.js", "Nodemailer"],
+      "Turns incident calls into searchable memory. A recorded call is transcribed, an LLM drafts a structured postmortem, and an engineer approves it before it is indexed through Kafka. When New Relic fires the same alert again, hybrid keyword and vector search finds the past fix, checks recent GitHub Actions deploys, and answers with citations, or says no similar incident was found instead of guessing. Includes a monitoring marketplace where each team plugs in its own tool through MCP.",
+    image: incidentMemory,
+    tools: ["Spring Boot", "Kafka", "PostgreSQL + pgvector", "Ollama", "Next.js", "MCP", "New Relic"],
     link: {
-      githubLink: "https://github.com/bhargavirengarajan21/netflix-clone",
-      websiteLink: "https://netflix-clone-4a0c1.web.app/",
+      githubLink: "https://github.com/bhargavirengarajan21/Monitor-dock",
+    },
+  },
+  {
+    title: "Multi-Agent Observability (MCP)",
+    shortDesc: "Claude agents that triage production alerts through MCP.",
+    description:
+      "A multi-agent observability platform that connects Claude to monitoring tools such as New Relic through an Express MCP server. Monitoring MCPs act as sub-agents orchestrated by Claude to triage incidents, find likely root causes and create tickets, with a Next.js frontend.",
+    image: mcpAgent,
+    tools: ["Claude", "MCP", "Express", "Next.js", "React", "New Relic"],
+    link: {
+      githubLink: "https://github.com/bhargavirengarajan21/agent-orchestration",
+      websiteLink: "https://agent-orchestration-agent-frontend.vercel.app",
+    },
+  },
+  {
+    title: "LinkedIn AI Reply",
+    shortDesc: "Chrome extension that drafts LinkedIn replies. You press Send.",
+    description:
+      "A Manifest V3 Chrome extension, published on the Chrome Web Store as \"AI Reply Drafts for LinkedIn\". A floating AI Reply button reads the open conversation and drafts a reply into the message box, but never sends it. A free hosted tier works with no setup and is rate limited per IP address, or users can bring their own Claude subscription, Anthropic key or OpenAI key.",
+    image: linkedinReply,
+    tools: ["JavaScript", "Chrome Extension (MV3)", "Node.js", "Claude", "Rate Limiting"],
+    link: {
+      githubLink: "https://github.com/bhargavirengarajan21/linkedin-AI-reply",
+    },
+  },
+  {
+    title: "Budget-Buddy",
+    shortDesc: "Ask questions about your spending from your bank statements.",
+    description:
+      "A RAG app where users upload bank statements and ask questions about their spending. It has a TypeScript frontend, a FastAPI backend and a fully local Ollama LLM, so financial data never leaves the machine, plus built-in AI evaluation of answer quality.",
+    image: budgetBuddy,
+    tools: ["TypeScript", "FastAPI", "Python", "Ollama", "RAG", "AI Evals"],
+    link: {
+      githubLink: "https://github.com/bhargavirengarajan21/Budget-buddy",
+    },
+  },
+  {
+    title: "git-commit-at",
+    shortDesc: "Local AI commit messages from a fine-tuned coding model.",
+    description:
+      "A Node.js CLI, published on npm, that reads staged changes and suggests three conventional commit messages. It runs fully local through Ollama with qwen2.5-coder-1.5b fine-tuned with Unsloth and published on Hugging Face, so code never leaves the machine. Includes a Gradio branch visualizer and runs with Docker Compose. Built for the Build Small hackathon.",
+    image: gitCommit,
+    tools: ["Node.js", "Ollama", "Unsloth", "Hugging Face", "Docker", "Redis", "Gradio"],
+    link: {
+      githubLink: "https://github.com/bhargavirengarajan21/git-commit-at",
+      websiteLink: "https://www.npmjs.com/package/git-commit-at",
+    },
+  },
+  {
+    title: "Netflix Portfolio",
+    shortDesc: "This Netflix-style portfolio, with a Gemini-powered chat.",
+    description:
+      "A personal portfolio with a Netflix-style UI and a \"Hire Me\" chat that answers questions about my work using Gemini, with the API key kept on the server. Built with React, Vite, Tailwind CSS and Express, with Firebase sign-in, and deployed on Vercel.",
+    image: NetflixPortfolio,
+    tools: ["React.js", "Vite", "TailwindCSS", "Express.js", "Gemini", "Firebase", "Vercel"],
+    link: {
+      githubLink: "https://github.com/bhargavirengarajan21/netflix-portfolio",
+      websiteLink: "https://thebhargavi.com",
     },
   },
   {

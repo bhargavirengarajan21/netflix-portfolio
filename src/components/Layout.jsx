@@ -8,13 +8,13 @@ import ChatIcon from './Chat';
 const Layout = ({children}) => {
     const {data, setData} = useData();
 
-    useEffect(async() => {
+    useEffect(() => {
         const setSessionData = async() => {
             await fetch('/get-session', {credentials: "include"}).then(res => res.ok ? res.json() : null).then(data => {
-                data.user = JSON.parse(data?.user);
-                if (data && data?.user) {
-                    console.log("User data fetched:", data.user);
-                    setData((prevData) =>({ ...prevData, ...data.user, isLoggedIn: true }));
+                if (!data?.user) return;
+                const user = typeof data.user === "string" ? JSON.parse(data.user) : data.user;
+                if (user) {
+                    setData((prevData) =>({ ...prevData, ...user, isLoggedIn: true }));
                 }
             }).catch(err => {
                 console.log("Error fetching session data:", err);

@@ -2,7 +2,7 @@
 
 export const personalInfo = {
   name: "Bhargavi Rengarajan",
-  email: "bhargaviwork21@gmail.com",
+  email: "bhargavirengarajan21@gmail.com",
   phone: "+1(951)334-6504",
   linkedin: "https://linkedin.com/in/bhargavi-r21",
   github: "https://github.com/bhargavirengarajan21",
@@ -28,8 +28,8 @@ export const resumeData = {
     experience: [
       {
         role: "Software Engineer II",
-        company: "Mr. Cooper (Rocket Mortgage)",
-        location: "Dallas, TX (Remote)",
+        company: "Rocket Mortgage",
+        location: "Remote",
         period: "March 2025 – Present",
         highlights: [
           "Developed reusable, time-sensitive Next.js templates with Node.js and GCP-hosted configuration, reducing build time by 90%",
@@ -124,8 +124,8 @@ export const resumeData = {
     experience: [
       {
         role: "Software Engineer II",
-        company: "Mr. Cooper (Rocket Mortgage)",
-        location: "Dallas, TX (Remote)",
+        company: "Rocket Mortgage",
+        location: "Remote",
         period: "March 2025 – Present",
         highlights: [
           "Optimized a Java service with Redis caching to reduce 10K/day mortgage-rate API requests, minimizing redundant traffic",
