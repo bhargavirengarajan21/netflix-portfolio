@@ -9,7 +9,10 @@ const Card = ({ card, onClick }) => {
   const onClickHandle = () => {
     if (onClick) {
       onClick(card);
-      setData((prevData) => ({...prevData, continueWatching: [...prevData.continueWatching, card]})); // Update selectedCard in context
+      setData((prevData) => ({
+        ...prevData,
+        continueWatching: [card, ...prevData.continueWatching.filter((c) => c.title !== card.title)],
+      }));
     } 
   }
 

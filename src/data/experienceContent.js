@@ -2,14 +2,15 @@
 const episodes = [
   {
     year: "2025–Present",
-    role: "Full Stack Engineer, Mr. Cooper",
+    role: "Software Engineer II, Rocket Mortgage",
     description: [
-      "Full Stack Development", "Live Chat Integration", "Web Performance", "Internal Tooling", "Ownership", "Customer Focus"
+      "Java", "Spring Boot", "Kafka", "Claude + MCP", "Next.js", "On-call Ownership"
     ],
     details: [
-      "Launched monthly marketing web pages with live chat, increasing engagement and lead conversion by 25%.",
-      "Enhanced web page speed and click-through rates.",
-      "Developed internal tooling and customer support features."
+      "Built payment services in Java and Spring Boot, including a Kafka-based recovery service with retries and dead-letter routing.",
+      "Launched a multi-agent monitoring tool connecting Claude to New Relic through MCP to triage production issues.",
+      "Built a RAG \"ask\" tool over the team's codebases, also used during on-call to find likely root causes.",
+      "Delivered Next.js and Node.js marketing pages with shared React components, and cut a vendor's API calls with Redis caching."
     ],
     certificates: []
   },
