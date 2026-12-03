@@ -1,14 +1,14 @@
-import NetflixPortfolio from "../assets/picture-3.png";
 import Dithering from "../assets/dithering.png";
 import Airpollution from "../assets/airpollution.jpg";
 import Accident from "../assets/Accident.png";
 import eventManagement from "../assets/event-management.jpg";
 import music from "../assets/Music.jpg";
 import dbms from "../assets/dbms.png";
+import portfolioUi from "../assets/netflix-portfolio-ui.png";
 import budgetBuddy from "../assets/budget-buddy.svg";
-import linkedinReply from "../assets/linkedin-ai-reply.svg";
+import linkedinReply from "../assets/linkedin-ai-reply.png";
 import gitCommit from "../assets/git-commit-at.svg";
-import mcpAgent from "../assets/mcp-agent.svg";
+import mcpAgent from "../assets/mcp-agent.png";
 import incidentMemory from "../assets/incident-memory.svg";
 
 const projectContent = [
@@ -74,7 +74,7 @@ const projectContent = [
     shortDesc: "This Netflix-style portfolio, with a Gemini-powered chat.",
     description:
       "A personal portfolio with a Netflix-style UI and a \"Hire Me\" chat that answers questions about my work using Gemini, with the API key kept on the server. Built with React, Vite, Tailwind CSS and Express, with Firebase sign-in, and deployed on Vercel.",
-    image: NetflixPortfolio,
+    image: portfolioUi,
     tools: ["React.js", "Vite", "TailwindCSS", "Express.js", "Gemini", "Firebase", "Vercel"],
     link: {
       githubLink: "https://github.com/bhargavirengarajan21/netflix-portfolio",
