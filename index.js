@@ -33,7 +33,8 @@ app.get("/get-session", async (req, res) => {
 
 app.post("/unset-session",unsetSession);
 
-app.post('/generate',AIMailService);
+app.post('/generate', AIMailService);
+app.post('/api/generate', AIMailService);
 app.post('/send', mailService);
 
 app.post("/set-session", async (req, res) => {

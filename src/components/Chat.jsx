@@ -4,7 +4,7 @@ import { useData } from "../Context.jsx";
 import axios from "axios";
 
 // Typewriter component for AI responses
-const TypewriterText = ({ text, onComplete }) => {
+const TypewriterText = ({ text = "", onComplete }) => {
   const [displayedText, setDisplayedText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -154,17 +154,21 @@ const ChatIcon = () => {
 
   const sendMessage = async () => {
     if (!input.trim() || loading) return;
-    const userMsg = { sender: "you", text: input };
+    const question = input.trim();
+    const userMsg = { sender: "you", text: question };
     setChat((prev) => [...prev, userMsg]);
     setInput("");
     setLoading(true);
 
     try {
-      const res = await axios.post("/generate", {
-        role,
-        question: input,
-      });
-      const botMsg = { sender: "ai", text: res.data.content };
+      const res = await axios.post(
+        "/api/generate",
+        { role, question },
+        { timeout: 30000 }
+      );
+      const reply = res.data?.content;
+      if (!reply) throw new Error("Empty reply");
+      const botMsg = { sender: "ai", text: reply };
       setChat((prev) => {
         const newChat = [...prev, botMsg];
         setTypingMessageId(newChat.length - 1);
@@ -173,7 +177,10 @@ const ChatIcon = () => {
     } catch (err) {
       setChat((prev) => [
         ...prev,
-        { sender: "ai", text: "Oops, something went wrong. Please try again." },
+        {
+          sender: "ai",
+          text: err.response?.data?.error || "Oops, something went wrong. Please try again.",
+        },
       ]);
       console.log(err);
     } finally {
