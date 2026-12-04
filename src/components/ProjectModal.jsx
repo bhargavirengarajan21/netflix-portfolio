@@ -1,5 +1,6 @@
 // src/components/Modal.jsx
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 const Modal = ({ open, onClose, title, description, image, link, tools }) => {
   useEffect(() => {
@@ -10,9 +11,10 @@ const Modal = ({ open, onClose, title, description, image, link, tools }) => {
   }, [open, onClose]);
 
   if (!open) return null;
-  return (
+  // Rendered on <body> so the modal sits above the hero, cards and scroll arrows
+  return createPortal(
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="modal-content project-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-header">
             <button className="modal-close" onClick={onClose} aria-label="Close">&times;</button>
             <img src={image} alt={title} className="modal-image" />
@@ -39,7 +41,8 @@ const Modal = ({ open, onClose, title, description, image, link, tools }) => {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

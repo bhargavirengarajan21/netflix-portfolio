@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import episodes from "../data/experienceContent";
 
 import {
@@ -9,7 +10,7 @@ import {
 } from "react-icons/fa";
 
 const iconMap = {
-  "Full Stack Engineer, Mr. Cooper": <FaStar />,
+  "Software Engineer II, Rocket Mortgage": <FaStar />,
   "Graduate Student & Teaching Assistant, UCR": <FaGraduationCap />,
   "Software Engineer II, Mr. Cooper": <FaBriefcase />,
   "Software Engineer I, Mr. Cooper": <FaBriefcase />,
@@ -26,9 +27,9 @@ const AboutMeModal = ({ open, onClose }) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
-  return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+  return createPortal(
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content experience-modal" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>×</button>
         <h2 className="roadmap-heading">Education & Experience</h2>
 
@@ -82,6 +83,8 @@ const AboutMeModal = ({ open, onClose }) => {
         </div>
       </div>
     </div>
+  ,
+    document.body
   );
 };
 

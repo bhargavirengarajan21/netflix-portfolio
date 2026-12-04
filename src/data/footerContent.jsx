@@ -1,10 +1,8 @@
 import React from "react";
-import { FaFacebook, FaInstagram, FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
 export const socialLinks = [
-  { label: 'Facebook', href: 'https://facebook.com/yourprofile', icon: <FaFacebook /> },
-  { label: 'Instagram', href: 'https://instagram.com/yourprofile', icon: <FaInstagram /> },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/yourprofile', icon: <FaLinkedin /> },
-  { label: 'Github', href: 'https://github.com/yourprofile', icon: <FaGithub /> },
-  { label: 'Gmail', href: 'mailto:youremail@example.com', icon: <FaEnvelope /> },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bhargavi-r21', icon: <FaLinkedin /> },
+  { label: 'GitHub', href: 'https://github.com/bhargavirengarajan21', icon: <FaGithub /> },
+  { label: 'Email', href: 'mailto:bhargavirengarajan21@gmail.com', icon: <FaEnvelope /> },
 ];

@@ -134,3 +134,34 @@
   max-width: 90%;
   width: 90%;
 }
+/* Experience pop-up: scroll only when needed, one column on phones */
+.modal-content.experience-modal {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+@media screen and (max-width: 768px) {
+  .modal-content.experience-modal {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5rem 1rem;
+  }
+  .experience-modal .roadmap-heading {
+    font-size: 1.5rem;
+    padding-right: 2rem;
+  }
+  .experience-modal .roadmap-timeline {
+    padding-left: 0;
+  }
+  .experience-modal .roadmap-timeline::before,
+  .experience-modal .roadmap-timeline .roadmap-fill {
+    left: 1rem;
+  }
+  .experience-modal .roadmap-step,
+  .experience-modal .roadmap-step.even {
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+  }
+}
